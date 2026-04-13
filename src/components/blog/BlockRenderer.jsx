@@ -235,13 +235,21 @@ export default function BlockRenderer({ blocks, strapiOrigin = "" }) {
             url && !url.startsWith("http") && strapiOrigin
               ? `${strapiOrigin}${url.startsWith("/") ? "" : "/"}${url}`
               : url;
+          const isExternalImage = typeof fullUrl === "string" && /^https?:\/\//.test(fullUrl);
           const alt = block.alt_text || block.caption || "";
 
           return (
             <figure key={key} className="space-y-2">
               {fullUrl ? (
                 <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-                  <Image src={fullUrl} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 720px" />
+                  <Image
+                    src={fullUrl}
+                    alt={alt}
+                    fill
+                    unoptimized={isExternalImage}
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 720px"
+                  />
                 </div>
               ) : (
                 <div className="flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 text-sm text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">

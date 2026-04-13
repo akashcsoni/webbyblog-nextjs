@@ -90,6 +90,8 @@ export default async function BlogPostPage({ params }) {
   const fallbackRelated = related.length ? related : all.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const origin = strapiOrigin();
+  const featuredImageUrl = post.featured_image?.url;
+  const isExternalFeaturedImage = typeof featuredImageUrl === "string" && /^https?:\/\//.test(featuredImageUrl);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -144,13 +146,14 @@ export default async function BlogPostPage({ params }) {
             ) : null}
           </header>
 
-          {post.featured_image?.url ? (
+          {featuredImageUrl ? (
             <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
               <Image
-                src={post.featured_image.url}
+                src={featuredImageUrl}
                 alt={post.title ? `${post.title} featured image` : "Featured image"}
                 fill
                 priority
+                unoptimized={isExternalFeaturedImage}
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 720px"
               />

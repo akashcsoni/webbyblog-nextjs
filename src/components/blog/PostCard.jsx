@@ -17,6 +17,7 @@ function formatDate(iso) {
 export default function PostCard({ post, featured = false }) {
   const href = `/blog/${post.slug}`;
   const img = post.featured_image?.url;
+  const isExternalImage = typeof img === "string" && /^https?:\/\//.test(img);
 
   return (
     <article
@@ -37,6 +38,7 @@ export default function PostCard({ post, featured = false }) {
             src={img}
             alt={post.title ? `${post.title} cover` : "Article cover image"}
             fill
+            unoptimized={isExternalImage}
             className="object-cover transition duration-300 group-hover:scale-[1.02]"
             sizes={featured ? "(max-width: 768px) 100vw, 46vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}
           />
