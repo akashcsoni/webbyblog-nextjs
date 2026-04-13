@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export default function SiteHeader() {
@@ -9,7 +8,7 @@ export default function SiteHeader() {
           href="/"
           className="flex items-center gap-2 font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
         >
-          <Image src="/WebbyBlog.png" alt="Webby Journal logo" width={36} height={36} className="h-9 w-9 rounded-lg" />
+          <img src="/WebbyBlog.png" alt="Webby Journal logo" width="36" height="36" className="h-9 w-9 rounded-lg" />
           <span className="hidden sm:inline">Webby Journal</span>
         </Link>
 
