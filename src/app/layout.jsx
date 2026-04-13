@@ -29,6 +29,11 @@ export const metadata = {
     locale: "en_US",
     siteName: "Webby Journal",
   },
+  icons: {
+    icon: [{ url: "/WebbyBlog.png", type: "image/png", sizes: "32x32" }],
+    shortcut: ["/WebbyBlog.png"],
+    apple: [{ url: "/WebbyBlog.png", type: "image/png", sizes: "180x180" }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -41,6 +46,11 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
+      <head>
+        <link rel="icon" type="image/png" sizes="32x32" href="/WebbyBlog.png?v=2" />
+        <link rel="shortcut icon" href="/WebbyBlog.png?v=2" />
+        <link rel="apple-touch-icon" href="/WebbyBlog.png?v=2" />
+      </head>
       <body className="min-h-full flex flex-col bg-zinc-50 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50" suppressHydrationWarning>
         <SiteHeader />
         <DemoModeBanner />

@@ -1,4 +1,8 @@
 import { URL } from "node:url";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = dirname(fileURLToPath(import.meta.url));
 
 function buildRemotePatterns() {
   const patterns = [
@@ -30,6 +34,9 @@ function buildRemotePatterns() {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: {
+    root: projectRoot,
+  },
   images: {
     remotePatterns: buildRemotePatterns(),
   },
